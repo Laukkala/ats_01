@@ -51,6 +51,12 @@
       <version>1.0.1</version>
     </dependency>
     <dependency>
+      <groupId>com.teragrep</groupId>
+      <artifactId>cnf_01</artifactId>
+      <version>1.3.1</version>
+    </dependency>
+    <!-- test libraries -->
+    <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <version>${junit.version}</version>
@@ -228,6 +234,10 @@
         <configuration>
           <parallel>all</parallel>
           <useUnlimitedThreads>true</useUnlimitedThreads>
+          <!-- environment variables for testing -->
+          <environmentVariables>
+            <protocol>TLS</protocol>
+          </environmentVariables>
         </configuration>
       </plugin>
       <plugin>

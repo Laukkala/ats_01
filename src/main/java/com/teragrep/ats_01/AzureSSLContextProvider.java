@@ -65,7 +65,14 @@ import java.security.cert.CertificateException;
 
 public class AzureSSLContextProvider implements SSLContextProvider {
 
+    private final Configuration configuration;
+
     public AzureSSLContextProvider() {
+        this(new StackedConfiguration());
+    }
+
+    public AzureSSLContextProvider(Configuration configuration) {
+        this.configuration = configuration;
     }
 
     @Override
@@ -74,15 +81,24 @@ public class AzureSSLContextProvider implements SSLContextProvider {
         final KeyVaultJcaProvider jca = new KeyVaultJcaProvider();
         Security.addProvider(jca);
         try {
-            final KeyStore keyStore = KeyVaultKeyStore.getKeyVaultKeyStoreBySystemProperty();
+            final KeyVaultLoadStoreParameter loadStoreParameter = new KeyVaultLoadStoreParameter(
+                    configuration.keyVaultUri(),
+                    configuration.tenantId(),
+                    configuration.clientId(),
+                    configuration.clientSecret(),
+                    configuration.managedIdentity()
+            );
+            final KeyStore keyStore = KeyStore.getInstance(KeyVaultJcaProvider.PROVIDER_NAME);
+            keyStore.load(loadStoreParameter);
             final KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
             kmf.init(keyStore, "".toCharArray());
 
-            final KeyStore trustStore = KeyVaultKeyStore.getKeyVaultKeyStoreBySystemProperty();
+            final KeyStore trustStore = KeyStore.getInstance(KeyVaultJcaProvider.PROVIDER_NAME);
+            keyStore.load(loadStoreParameter);
             final TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
             tmf.init(trustStore);
 
-            sslContext = SSLContext.getInstance("TLS");
+            sslContext = SSLContext.getInstance(configuration.protocol());
             final SecureRandom secureRandom = new SecureRandom();
             sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), secureRandom);
         }
