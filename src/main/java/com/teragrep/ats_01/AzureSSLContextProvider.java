@@ -53,6 +53,8 @@
  */
 package com.teragrep.ats_01;
 
+import com.teragrep.cnf_01.EnvironmentConfiguration;
+import com.teragrep.cnf_01.PropertiesConfiguration;
 import com.teragrep.ssl_01.SSLContextProvider;
 import com.azure.security.keyvault.jca.*;
 
@@ -68,7 +70,7 @@ public class AzureSSLContextProvider implements SSLContextProvider {
     private final Configuration configuration;
 
     public AzureSSLContextProvider() {
-        this(new StackedConfiguration());
+        this(new StackedConfiguration(new PropertiesConfiguration().asMap(), new EnvironmentConfiguration().asMap()));
     }
 
     public AzureSSLContextProvider(Configuration configuration) {

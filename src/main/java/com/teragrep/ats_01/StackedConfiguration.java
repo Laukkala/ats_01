@@ -53,59 +53,87 @@
  */
 package com.teragrep.ats_01;
 
-import com.teragrep.cnf_01.EnvironmentConfiguration;
-import com.teragrep.cnf_01.PropertiesConfiguration;
-
 import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class StackedConfiguration implements Configuration {
 
-    private final Map<String, String> stackedConf;
+    private final Map<String, String> primaryConf;
+    private final Map<String, String> secondaryConf;
 
-    public StackedConfiguration() {
-        this.stackedConf = Stream
-                .concat(
-                        new EnvironmentConfiguration().asMap().entrySet().stream(),
-                        new PropertiesConfiguration().asMap().entrySet().stream()
-                )
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (envValue, propsValue) -> propsValue));
+    public StackedConfiguration(Map<String, String> primaryConf, Map<String, String> secondaryConf) {
+        this.primaryConf = primaryConf;
+        this.secondaryConf = secondaryConf;
     }
 
     @Override
     public String keyVaultUri() {
-        //KeyVaultLoadStoreParameter expects nulls for values that aren't configured
-        return stackedConf.get("keyVaultUri");
+        final String rv;
+        if (primaryConf.containsKey("keyVaultUri")) {
+            rv = primaryConf.get("keyVaultUri");
+        }
+        else {
+            rv = secondaryConf.get("keyVaultUri");
+        }
+        return rv;
     }
 
     @Override
     public String tenantId() {
-        //KeyVaultLoadStoreParameter expects nulls for values that aren't configured
-        return stackedConf.get("tenantId");
+        final String rv;
+        if (primaryConf.containsKey("tenantId")) {
+            rv = primaryConf.get("tenantId");
+        }
+        else {
+            rv = secondaryConf.get("tenantId");
+        }
+        return rv;
     }
 
     @Override
     public String clientId() {
-        //KeyVaultLoadStoreParameter expects nulls for values that aren't configured
-        return stackedConf.get("clientId");
+        final String rv;
+        if (primaryConf.containsKey("clientId")) {
+            rv = primaryConf.get("clientId");
+        }
+        else {
+            rv = secondaryConf.get("clientId");
+        }
+        return rv;
     }
 
     @Override
     public String clientSecret() {
-        //KeyVaultLoadStoreParameter expects nulls for values that aren't configured
-        return stackedConf.get("clientSecret");
+        final String rv;
+        if (primaryConf.containsKey("clientSecret")) {
+            rv = primaryConf.get("clientSecret");
+        }
+        else {
+            rv = secondaryConf.get("clientSecret");
+        }
+        return rv;
     }
 
     @Override
     public String managedIdentity() {
-        //KeyVaultLoadStoreParameter expects nulls for values that aren't configured
-        return stackedConf.get("managedIdentity");
+        final String rv;
+        if (primaryConf.containsKey("managedIdentity")) {
+            rv = primaryConf.get("managedIdentity");
+        }
+        else {
+            rv = secondaryConf.get("managedIdentity");
+        }
+        return rv;
     }
 
     @Override
     public String protocol() {
-        //Defaults to "TLSv1.3" if not configured.
-        return stackedConf.getOrDefault("protocol", "TLSv1.3");
+        final String rv;
+        if (primaryConf.containsKey("protocol")) {
+            rv = primaryConf.get("protocol");
+        }
+        else {
+            rv = secondaryConf.getOrDefault("protocol", "TLSv1.3");
+        }
+        return rv;
     }
 }

@@ -53,6 +53,8 @@
  */
 package com.teragrep.ats_01;
 
+import com.teragrep.cnf_01.EnvironmentConfiguration;
+import com.teragrep.cnf_01.PropertiesConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -75,13 +77,19 @@ class StackedConfigurationTest {
         // Note: This test depends on environment value "protocol" that is set to "TLS" in pom.xml, so this test should be run via maven.
         // IDE ignores such environment values. To run this test in IDE, set the environment value "protocol=TLS" via run configuration.
         System.clearProperty("protocol");
-        final StackedConfiguration envConfiguration = new StackedConfiguration();
+        final StackedConfiguration envConfiguration = new StackedConfiguration(
+                new PropertiesConfiguration().asMap(),
+                new EnvironmentConfiguration().asMap()
+        );
         final String expectedEnvProtocol = "TLS";
         Assertions.assertEquals(expectedEnvProtocol, envConfiguration.protocol());
 
         final String expectedPropsProtocol = "TLSv1.3";
         System.setProperty("protocol", expectedPropsProtocol);
-        final StackedConfiguration propsConfiguration = new StackedConfiguration();
+        final StackedConfiguration propsConfiguration = new StackedConfiguration(
+                new PropertiesConfiguration().asMap(),
+                new EnvironmentConfiguration().asMap()
+        );
         Assertions.assertEquals(expectedPropsProtocol, propsConfiguration.protocol());
     }
 }
