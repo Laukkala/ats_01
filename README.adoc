@@ -3,17 +3,17 @@
 // 2. Update the issues link in Contributing section in the readme file
 // 3. Update the discussion link in config.yml file in .github/ISSUE_TEMPLATE directory
 
-= ATS_01 (Azure TLS Supplier for Java)
+= ATS_01 (Teragrep SSLContextProvider for Java on Microsoft Azure)
 
 // Add a short description of your project. Tell what your project does and what it's used for.
 
-This is an Azure-compatible implementation of SSL_01.
+This is ssl_01 implementation for Microsoft Azure
 
 == Features
 
-Implementation of SSL_01's SSLContextProvider. Uses Azure KeyVault to access identity and trust materials for TLS.
+Implementation of SSL_01's SSLContextProvider. Uses Microsoft Azure KeyVault to access identity and trust materials for TLS.
 
-Trust materials are retrieved by using Azure's system properties. See https://learn.microsoft.com/en-us/java/api/overview/azure/security-keyvault-jca-readme?view=azure-java-stable#authentication-methods[upstream documentation] for details.
+Trust materials are retrieved by using Microsoft Azure's system properties. See https://learn.microsoft.com/en-us/java/api/overview/azure/security-keyvault-jca-readme?view=azure-java-stable#authentication-methods[upstream documentation] for details.
 // List your project's features
 
 == How to use
@@ -23,7 +23,7 @@ Trust materials are retrieved by using Azure's system properties. See https://le
 mvn clean package
 ----
 NOTE: This will create multiple .jar files. It's recommended to use `ats_01-jar-with-dependencies.jar` in the following steps
-so that all the necessary Azure dependencies are satisfied if your project does not already have them.
+so that all the necessary Microsoft Azure dependencies are satisfied if your project does not already have them.
 
 - Add the .jar file to your project's classpath
 - Use SSL_01's `ClassLoadedSSLContextProvider` object to load the implementation using a fully qualified class name: `com.teragrep.ats_01.AzureSSLContextProvider`

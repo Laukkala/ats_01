@@ -6,7 +6,7 @@
   <version>${revision}${sha1}${changelist}</version>
   <packaging>jar</packaging>
   <name>ats_01</name>
-  <description>Azure TLS Supplier for Java</description>
+  <description>Teragrep SSLContextProvider for Java on Microsoft Azure</description>
   <url>https://teragrep.com</url>
   <licenses>
     <license>
@@ -181,9 +181,9 @@
               <all>
                 <copyright>
                   <owner>Suomen Kanuuna Oy</owner>
-                  <start>2024</start>
+                  <start>2026</start>
                 </copyright>
-                <text>Azure TLS Supplier for Java</text>
+                <text>Teragrep SSLContextProvider for Java on Microsoft Azure</text>
               </all>
               <family>Teragrep</family>
             </license>

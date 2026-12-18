@@ -1,6 +1,6 @@
 /*
- * Azure TLS Supplier for Java
- * Copyright (C) 2021-2025 Suomen Kanuuna Oy
+ * Teragrep SSLContextProvider for Java on Microsoft Azure
+ * Copyright (C) 2026 Suomen Kanuuna Oy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
